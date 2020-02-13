@@ -11,7 +11,7 @@ Refer: https://nodejs.org/en/download/
 npm install
 
 ### Other dependencies:
-Zookeeper and Kafka should be running before starting the API Gateway micro-service.
+Zookeeper and Kafka should be running before starting the API Gateway micro-service. <br>
 To install and configure Zookeeper and Kafka refer: https://www.c-sharpcorner.com/article/step-by-step-installation-and-configuration-guide-of-apache-kafka-on-windows-ope/
 
 ### Starting the microservice:
