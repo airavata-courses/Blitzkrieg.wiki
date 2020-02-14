@@ -11,8 +11,17 @@ Refer: https://nodejs.org/en/download/
 npm install
 
 ### Other dependencies:
-Zookeeper and Kafka should be running before starting the API Gateway micro-service. <br>
-To install and configure Zookeeper and Kafka refer: https://www.c-sharpcorner.com/article/step-by-step-installation-and-configuration-guide-of-apache-kafka-on-windows-ope/
+1. Zookeeper and Kafka should be running before starting the API Gateway micro-service. <br>
+To install and configure Zookeeper and Kafka refer: https://www.c-sharpcorner.com/article/step-by-step-installation-and-configuration-guide-of-apache-kafka-on-windows-ope/ <br>
+2. Go to Kafka installation directory and run following command <br>
+For Windows: 
+```
+bin\windows\kafka-topics.bat --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 1 --topic T3 
+```
+For Linux/ Mac: 
+```
+bin/kafka-topics.sh --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 1 --topic T3
+```
 
 ### Starting the microservice:
 node server.js
