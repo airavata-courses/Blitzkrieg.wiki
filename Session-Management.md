@@ -13,8 +13,19 @@ Refer: https://www.java.com/en/download/
 Go to /sessionmanagement folder in the repository.  
 
 ### Other dependencies:
-Zookeeper should be running before starting the Session Management micro-service. <br>
-To install and configure Zookeeper and Kafka refer: https://www.c-sharpcorner.com/article/step-by-step-installation-and-configuration-guide-of-apache-kafka-on-windows-ope/
+1. Zookeeper should be running before starting the Session Management micro-service. <br>
+To install and configure Zookeeper and Kafka refer: https://www.c-sharpcorner.com/article/step-by-step-installation-and-configuration-guide-of-apache-kafka-on-windows-ope/ <br>
+
+2. Create a secret key using the following steps. <br>
+a. In python prompt run following commands. <br>
+```
+import os
+os.urandom(24)
+```
+b. Copy the sub-string between quotes and set it in the environment variable with the name SECRET_KEY. <br><br>
+example, <br>
+b'**asd78ihji&&*(hjkhKjh(*(jkj#$%}{}jkljhjkhjg7uhuj**' <br>
+Copy bold part of the generated output.
 
 ### Starting the microservice:
 1. `mvn clean install`  
