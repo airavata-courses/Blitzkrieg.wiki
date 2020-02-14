@@ -12,6 +12,8 @@ To read more about each microservice, visit following links.
 
 * [User Management](https://github.com/airavata-courses/Blitzkrieg/wiki/User-Management)
 * [API Gateway](https://github.com/airavata-courses/Blitzkrieg/wiki/API-Gateway)
+* [Session Management](https://github.com/airavata-courses/Blitzkrieg/wiki/Session-Management)
 * [Weather Services](https://github.com/airavata-courses/Blitzkrieg/wiki/Weather-Services)
 * [User Interface](https://github.com/airavata-courses/Blitzkrieg/wiki/User-Interface)
+
 
