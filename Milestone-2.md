@@ -1,16 +1,18 @@
 ## Tasks accomplished in this milestone
 -	Containerized all microservices with Docker
--       Hosted Jenkins on Jetstream instance and setup CI/CD pipelines for Weather application 
+-	Hosted Jenkins on Jetstream instance and setup CI/CD pipelines for Weather application 
 -	Setup Kubernetes CLuster with 1 master node and 3 worker nodes in Jetstream cloud
 -	Hosted database on separate VM to make data persistent
--       Used JMeter to perform load testing  
+-	Used JMeter to perform load testing  
 
 ## Docker
 
 We containerized all the microservices (UI, API-Gateway, User-Management, Session-Management, Model-Executor, Data-Post_process, Data-Retrieval). In addition to that, we created a Docker image for all the dependent components like zookeeper, Kafka and Databases. Using Jenkins and docker-compose, we created docker image files for all the application components and pushed it on the Docker hub.
 
+```
 DockerHub username: thertion12
 DockerHub password: 123456789
+```
 
 Whenever there is a push in the development branch, Jenkins builds the docker images of the corresponding microservice branch and uploads the docker image file to Docker Hub.
 
