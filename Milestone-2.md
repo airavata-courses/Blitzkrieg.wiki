@@ -36,7 +36,7 @@ https://kubernetes.io/docs/tasks/tools/install-kubectl/
 Download the Kubernetes-secret folder from the GitHub repository. and update the absolute path of all dependent files in the config file.
  
 Please run below command:
-1) export KUBECONFIG=<absolute path of the config file>
+1) export KUBECONFIG=\<absolute path of the config file\>
 2) kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.0-beta8/aio/deploy/recommended.yaml
 3) kubectl proxy
 
