@@ -5,3 +5,4 @@ The US-based numerical weather prediction is undergoing dramatic changes. There 
 We are planning to finish complete work on several milestones.  
 
 * [Milestone 1](https://github.com/airavata-courses/Blitzkrieg/wiki/Milestone-1)
+* [Milestone 2](https://github.com/airavata-courses/Blitzkrieg/wiki/Milestone-2)
