@@ -33,7 +33,7 @@ Note: We didn't find time to set up the Kubernetes dashboard on Jetstream instan
 To see Kubernetes dashboard, please refer below link to install kubectl on your local machine:
 https://kubernetes.io/docs/tasks/tools/install-kubectl/
 
-Download the Kubernetes-secret folder from the GitHub repository. and update the absolute path of all dependent files in the config file.
+Download the kubectl_secret folder from the GitHub repository. and update the absolute path of all dependent files in the config file.
  
 Please run below command:
 1) export KUBECONFIG=\<absolute path of the config file\>
