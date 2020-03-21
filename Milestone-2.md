@@ -28,16 +28,17 @@ Jenkins Password: Blitzkrieg
 ## Kubernetes
 We used Kubernetes to deploy our application on the Kubernetes cluster. We created a cluster on the Jetstream cloud with 1 master and 3 worker nodes. we used kubectl magnum to create clusters and setup instances on the cloud. First, we created a cluster template and with the cluster template, we created the Kubernetes cluster. By using Kubernetes-deployment.yml For now, We have deployed 3 replicas for each microservice.
 
+Note: We didn't find time to set up the Kubernetes dashboard on Jetstream instance, so please follow the below alternative.
+
 To see Kubernetes dashboard, please refer below link to install kubectl on your local machine:
 https://kubernetes.io/docs/tasks/tools/install-kubectl/
 
+Download the Kubernetes-secret folder from the GitHub repository. and update the absolute path of all dependent files in the config file.
+ 
 Please run below command:
-1) source <TG file>
-2) pip3 install python-openstackclient==3.16 python-magnumclient==2.10
-3) openstack coe cluster config blitzkrieg_cluster
-4) export KUBECONFIG=<absolute path of generated config file>
-5) kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.0-beta8/aio/deploy/recommended.yaml
-6) kubectl proxy
+1) export KUBECONFIG=<absolute path of the config file>
+2) kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.0-beta8/aio/deploy/recommended.yaml
+3) kubectl proxy
 
 Please hit the following URL in the browser and add a given token by selecting the token radio button.
 ```
@@ -48,3 +49,4 @@ token: eyJhbGciOiJSUzI1NiIsImtpZCI6IiJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2Nv
 Using the Kubernetes dashboard, please check the fault-tolerance of the application by deleting one of the pods.
 
 Please hit below URL to run the application:
+http://149.165.170.68:30007/
