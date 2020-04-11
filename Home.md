@@ -17,6 +17,6 @@ We plan to implement different Service Mesh Technologies on the weather service 
 4. Implement all three service mesh technologies.
 5. Test fault tolerance with Chaos Monkey
 6. Test Traffic Management by changing load balancing rules.
-7. Perform Stress and Performance Testing Testing on the system with JMeter.
+7. Perform Stress and Performance Testing on the system with JMeter.
 
 
