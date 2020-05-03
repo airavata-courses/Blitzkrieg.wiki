@@ -102,3 +102,12 @@ Istio provides a canary deployment feature by using the Kubernetes' VirtualServi
 To test the canary deployment feature, we have added two different versions of the user-management service. Second (v2) version of user-management service has the support of the user details feature, while the first (v1) version doesn't have this functionality implemented. VirtualService resource is created which navigates the 70% traffic to the first version subset while the remaining 30% traffic is navigated to the second version subset. DestinationRule resource creates both of these subsets to map these with the different deployment of user-management service. This setting now transfers only 30% of the total traffic to the new version.  
 
 **Note: For above-mentioned setting for the canary deployment, you can refer the uder_management_canary.yml file in deployment directory.**
+
+## Conclusion:
+In milestone 3, we separated each service into different pods. This change helped us to make the system more fault-tolerant. By deploying each service in different pods, we are now able to add a layer of the load balancer to balance the loads on multiple replicas of each service. 
+
+Previously, each service has to handle multiple responsibilities like business logic as well as service-to-service communication logic. We have integrated service mesh with our Weather Service application. Service mesh has taken the logic governing service-to-service communication out of the individual services and abstract it to a layer of infrastructure. Base infrastructure now has to focused on implementing business logic only. Indirectly, it improved the performance of the entire system.
+
+Due to the integration of service mesh, we were able to add a few more functionalities to our application like traffic monitoring and management, load-balancing, and canary deployment. We analyzed other functionalities provided by service mesh like gateways, dark releases, fault injection, and circuit breaking. But due to limited time, we couldn't implement those features.
+
+As a future scope, we planning to focus on remaining features provided by service mesh. The next step will be to compare the multiple service mesh options based on performance and different functionalities.
