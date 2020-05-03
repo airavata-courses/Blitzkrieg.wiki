@@ -7,9 +7,9 @@ Initially, we planned to compare different service meshes, but we faced lots of 
 ## Methodology:
 The architecture of our Weather Application project before refinement was looking stable on paper, but during load testing, surprisingly we noticed, it was not able to handle more than 10 user requests at the same time. Hence, the main challenge for us to scale the application and refine the architecture in such a way that it should sustain with more load than the previous.
 
-Our investigation of the performance issue leads us to the root cause that we were creating all containers within the same pod. That was causing a lot of problems in load balancing and making system fault tolerance. Another root cause we found that we have implemented a very complex logic of communication between the different microservices. Mostly we were using zookeeper for service discovery and then communicating via TCP connections. Synchronous communication via TCP connection was causing unnecessary delay in waiting for all microservices to respond in a serial manner.
+Our investigation of the performance issue leads us to the root cause that we were creating all containers within the same pod. That was causing a lot of problems in load balancing and making system fault tolerance. Another root cause we found that we have implemented a very complex logic of communication between the different microservices. Mostly we were using zookeeper for service discovery and then communicating via TCP connections. Synchronous communication via TCP connection was causing unnecessary delay in waiting for all microservices to respond serially.
 
-To solve both of these issues, our combined research helped us to narrow down two separate solutions. We decided to separate out all containers in different pods and implement service mesh to handle the communication role via sidecars. This will clear the bottleneck causing in communication and load-balancing at the pod level. 
+To solve both of these issues, our combined research helped us to narrow down two separate solutions. We decided to separate all containers in different pods and implement service mesh to handle the communication role via sidecars. This will clear the bottleneck causing in communication and load-balancing at the pod level. 
 
 ## Implementation:
 ### Root cause analysis and tentative solution
@@ -22,7 +22,7 @@ Additionally, service mesh also supports some useful functionalities like as aut
 ### Kubernetes cluster setup
 After investigating the root cause and identifying solutions, we explored different available service mesh technologies. Out of multiple available options, we decided to implement Istio and Linkerd which are the most popular service meshes; based on their provided functionalities and documentation. 
 
-During the setup of Istio and Linkerd, we faced major compatibility issues with Kubernetes, as we used Kubernetes v1.11 with Fedora OS image provided by JetStream cloud infrastructure. After many unsuccessful tries to upgrade the Kubernetes version on an existing cluster, finally we reached the conclusion that we will need to set up a new cluster with manual installation of Kubernetes using ansible cookbook. For the same, we have used the following ansible scripts to configure cluster on multiple individual cloud instances and installation of Kubernetes server and client on it.
+During the setup of Istio and Linkerd, we faced major compatibility issues with Kubernetes, as we used Kubernetes v1.11 with Fedora OS image provided by JetStream cloud infrastructure. After many unsuccessful tries to upgrade the Kubernetes version on an existing cluster, finally we concluded that we will need to set up a new cluster with manual installation of Kubernetes using ansible cookbook. For the same, we have used the following ansible scripts to configure cluster on multiple individual cloud instances and installation of Kubernetes server and client on it.
 
 1. hosts (define master and workers node IP addresses which are used by master.yml and worker.yml to create cluster)
 2. Kube-dependencies.yml (install Kubeadm, Kubelet, and Kubectl on the cluster)
@@ -74,6 +74,31 @@ Linkerd proxies can be injected in all pods by running below commands:
 
 ``` linkerd inject <application deployment yml file> | kubectl apply -f - ```
 
-**Note: Application service must be in ready state before running above command.**
+**Note: Application service must be in a ready state before running above command.**
 
 Once you execute the above command, it will deploy the application and inject linkerd-proxy containers in all pods. All deployed services will be visible in the Linkerd dashboard. You can monitor the traffic flowing through all micro-services on the Linkerd dashboard. You can also access the Grafana dashboard to see traffic-related information.
+
+### Implementing different service mesh functionalities
+
+#### Telemetry:
+After adding istio proxies, we can use the Kiali dashboard for telemetry. It generates detailed telemetry for all the communications in the service mesh. It provides useful functionality like observability of service behavior and troubleshooting. It can help the developer to maintain and optimize applications without extra burden. Istio generated mainly 3 types of telemetry: Metrics, Distributed Traces, and Access Logs.
+* Metrics:
+Istio generates a set of service metrics based on latency, traffic, errors, and saturation. It provides detailed data for the mesh control plane. These metrics provide detailed information about the overall volume of traffic, error rates, and response time of services. Istio collects metrics at three levels: proxy-level, service-level, and control-plane.
+* Distributed Traces:
+It provides a way to monitor and understand behaviors by monitoring request flow through service mesh. It helps to identify service dependencies and sources of latency in the mesh. Distributed tracing is done through envoy proxies. Those proxies automatically generate trace span. 
+* Access Logs:
+It provides a way to monitor and understand behaviors from the perspective of workload instances. Istio generates access logs for service traffic and provides a complete insight into the mesh. Istio exposes source and destination metadata to access log systems which helps in auditing the network transactions.
+
+#### Load balancer:
+Istio provides an automatic load balancing feature by using the Kubernetes' VirtualService and DestinationRule resources. The load balancer is mainly used for redirecting the incoming requests to different replicas of the services to manage the load on every node by setting some rules. 
+
+We have added a load balancer behind the API-gateway layer at the model-executor microservice. To test this functionality, we have created two different deployments of the model-executor service (with 2 replicas and 1 replica). A new VirtualService resource is created for it which maps the model-executor host service with the subset of the destination service. In our implementation, both host and destination service is the same. A new destination rule is created for the model-executor service, which sets consistent hashing based load balancing traffic policy which uses stickiness policy based on incoming requests IP address. The VirtualService uses the subset created by this DestinationRule resource. This setting transfers the incoming request to all available replicas of model-executor service based on the IP address and caches the request at that particular replica. So all the requests coming from the same user will be transferred to the same replica.
+
+**Note: For above-mentioned setting for the load balancer, you can refer the model_executor_lb.yml file in deployment directory.**    
+
+#### Canary deployment:
+Istio provides a canary deployment feature by using the Kubernetes' VirtualService and DestinationRule resources. Canary deployment is one of the most useful features which can be used at the time of releasing a new version of any service for the beta release.
+
+To test the canary deployment feature, we have added two different versions of the user-management service. Second (v2) version of user-management service has the support of the user details feature, while the first (v1) version doesn't have this functionality implemented. VirtualService resource is created which navigates the 70% traffic to the first version subset while the remaining 30% traffic is navigated to the second version subset. DestinationRule resource creates both of these subsets to map these with the different deployment of user-management service. This setting now transfers only 30% of the total traffic to the new version.  
+
+**Note: For above-mentioned setting for the canary deployment, you can refer the uder_management_canary.yml file in deployment directory.**
