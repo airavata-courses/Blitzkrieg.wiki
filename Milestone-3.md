@@ -45,15 +45,15 @@ During the setup of Istio and Linkerd, we faced major compatibility issues with 
 ### Separate containers in different pods
 Services should not all be in one pod. Services are segregated into different pods, with few exceptions for tightly coupled services. Tightly coupled services include:
 1. User Management and Postgres
-2. Data Retrieval, Data Post Processing and Model Executor.
+2. Data Retrieval, Data Post Processing, and Model Executor.
 
 Below steps are followed to segregate the services.
 
 1. Create one deployment.yml file to create a pod, and one service.yml to expose the service. 
-2. There are deployment and service yml files for all the micro services.
+2. There are deployment and service yml files for all the microservices.
 3. Expose API Gateway and UI with node ports.
-4. Rest of the micro services are local to the cluster and thus use a cluster IP address.
-5. Change the IP addresses of the REST Calls, RPC Calls and Service Discovery with Zookeeper from 'localhost' to the service name in the kubernetes cluster.
+4. The rest of the microservices are local to the cluster and thus use a cluster IP address.
+5. Change the IP addresses of the REST Calls, RPC Calls and Service Discovery with Zookeeper from 'localhost' to the service name in the Kubernetes cluster.
 
 **All the deployment files are in the deployment folder in the repository **
 ### Service mesh setup
@@ -134,3 +134,35 @@ Previously, each service has to handle multiple responsibilities like business l
 Due to the integration of service mesh, we were able to add a few more functionalities to our application like traffic monitoring and management, load-balancing, and canary deployment. We analyzed other functionalities provided by service mesh like gateways, dark releases, fault injection, and circuit breaking. But due to limited time, we couldn't implement those features.
 
 As a future scope, we planning to focus on remaining features provided by service mesh. The next step will be to compare the multiple service mesh options based on performance and different functionalities.
+
+## Team Members Contributions:
+
+We created the following issues and tasks while working on milestone 3. All members of the team have contributed equally throughout the project. In milestone 3, each member of the team have worked on the following issues:
+
+* Bivas Maiti:
+1. [Configure and implement Istio to the running Kubernetes fedora instance](https://github.com/airavata-courses/Blitzkrieg/issues/67)
+2. [Analyze Load Issue for API Gateway](https://github.com/airavata-courses/Blitzkrieg/issues/73)
+3. [Segregate all services to different pods in the cluster](https://github.com/airavata-courses/Blitzkrieg/issues/74)
+4. [Write a shell file to deploy all services in one command](https://github.com/airavata-courses/Blitzkrieg/issues/75)
+5. [Document the workflow and steps to deploy the services in a VM in the wiki of the repository](https://github.com/airavata-courses/Blitzkrieg/issues/76)
+6. [Project 3- part 2 wiki](https://github.com/airavata-courses/Blitzkrieg/issues/80)
+
+* Darshan Shinde:
+1. [Create Ubuntu VMs in Jetstream and create Kubernetes cluster](https://github.com/airavata-courses/Blitzkrieg/issues/68)
+2. [Setup Load Balancing with Canary in Kubernetes Cluster](https://github.com/airavata-courses/Blitzkrieg/issues/70)
+3. [Setup Telemetry and Kiali Dashboard in Istio](https://github.com/airavata-courses/Blitzkrieg/issues/72)
+4. [Istio-Kubernetes compatibility issue](https://github.com/airavata-courses/Blitzkrieg/issues/77)
+5. [Project 3- part 2 wiki](https://github.com/airavata-courses/Blitzkrieg/issues/80)
+6. [User-detail functionality is not working on the dashboard](https://github.com/airavata-courses/Blitzkrieg/issues/81)
+7. [Kiali dashboard is not showing edges between service nodes](https://github.com/airavata-courses/Blitzkrieg/issues/82)
+8. [Inject Istio sidecar proxy in all pods](https://github.com/airavata-courses/Blitzkrieg/issues/84)
+
+* Virendra Wali:
+1. [Create Ubuntu VMs in Jetstream and create Kubernetes cluster](https://github.com/airavata-courses/Blitzkrieg/issues/68)
+2. [Install Istio in Kubernetes Cluster](https://github.com/airavata-courses/Blitzkrieg/issues/69)
+3. [Setup LinkerD in Kubernetes instance](https://github.com/airavata-courses/Blitzkrieg/issues/71)
+4. [linkerd custom configuration](https://github.com/airavata-courses/Blitzkrieg/issues/78)
+5. [Creating virtual services and destination rules](https://github.com/airavata-courses/Blitzkrieg/issues/79)
+6. [Project 3- part 2 wiki](https://github.com/airavata-courses/Blitzkrieg/issues/80)
+7. [Linkerd sidecar injection](https://github.com/airavata-courses/Blitzkrieg/issues/83)
+8. [Linkerd Kubernetes compatibility issue](https://github.com/airavata-courses/Blitzkrieg/issues/85)
