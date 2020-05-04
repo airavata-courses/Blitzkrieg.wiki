@@ -124,7 +124,7 @@ Istio provides a canary deployment feature by using the Kubernetes' VirtualServi
 
 To test the canary deployment feature, we have added two different versions of the user-management service. Second (v2) version of user-management service has the support of the user details feature, while the first (v1) version doesn't have this functionality implemented. VirtualService resource is created which navigates the 70% traffic to the first version subset while the remaining 30% traffic is navigated to the second version subset. DestinationRule resource creates both of these subsets to map these with the different deployment of user-management service. This setting now transfers only 30% of the total traffic to the new version.  
 
-**Note: For above-mentioned setting for the canary deployment, you can refer the uder_management_canary.yml file in deployment directory.**
+**Note: For above-mentioned setting for the canary deployment, you can refer the user_management_canary.yml file in deployment directory.**
 
 ## Conclusion:
 In milestone 3, we separated each service into different pods. This change helped us to make the system more fault-tolerant. By deploying each service in different pods, we are now able to add a layer of the load balancer to balance the loads on multiple replicas of each service. 
