@@ -136,6 +136,10 @@ Due to the integration of service mesh, we were able to add a few more functiona
 
 As a future scope, we planning to focus on remaining features provided by service mesh. The next step will be to compare the multiple service mesh options based on performance and different functionalities.
 
+Application is accessible at [Weather App](http://149.165.171.14:30037)
+
+All source-code related to milestone 3 is available in the  dockerize-project-test branch 
+
 ## Team Members Contributions:
 
 We created the following issues and tasks while working on milestone 3. All members of the team have contributed equally throughout the project. In milestone 3, each member of the team have worked on the following issues:
