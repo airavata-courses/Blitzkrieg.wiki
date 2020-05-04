@@ -55,7 +55,7 @@ Below steps are followed to segregate the services.
 4. The rest of the microservices are local to the cluster and thus use a cluster IP address.
 5. Change the IP addresses of the REST Calls, RPC Calls and Service Discovery with Zookeeper from 'localhost' to the service name in the Kubernetes cluster.
 
-**All the deployment files are in the deployment folder in the repository **
+** Note: All the deployment files are in the deployment folder in the repository **
 ### Service mesh setup
 After resolving the Kubernetes version compatibility issue, we installed Istio and Linkerd service mesh on the cluster using the below steps.
 
