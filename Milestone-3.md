@@ -4,6 +4,17 @@ Implementing different service mesh technologies like Istio and Linkerd and thei
 ## Changes in the previously discussed problem statement:
 Initially, we planned to compare different service meshes, but we faced lots of problems while installing and implementing service meshes on the JetStream cloud. We realized there was some version compatibility mismatch with the Kubernetes version we were using and the service mesh minimum requirements. We have to resolve that issue first before starting towards the discussed goal. Hence, due to limited time, we have to shorten our goal limits and set it to the task of resolving problems in implementing different service mesh functionalities in our Weather Application problem.
 
+## Problem statement development:
+Based on the analysis of Weather Application performance after milestone 2, we noticed that our architecture was not able to handle the load. Our investigation of the root cause of this issue and overall research lead us to the conclusion that we have to deploy all containers in separate pods. Our research shows that integrating service mesh with our application can help to improve performance. Based on this research, our main goal of milestone 3 is to analyze and compare multiple service mesh technologies by integrating it with our application. Meanwhile, we realized that the Kubernetes cluster we were using was not compatible with popular service mesh technologies like Istio and Linkerd. 
+
+In this throughout the process, we came across some initial issues which we have logged as follows:
+
+* [Segregate all services to different pods in the cluster](https://github.com/airavata-courses/Blitzkrieg/issues/74)
+* [Istio-Kubernetes compatibility issue](https://github.com/airavata-courses/Blitzkrieg/issues/77)
+* [Create Ubuntu VMs in Jetstream and create Kubernetes cluster](https://github.com/airavata-courses/Blitzkrieg/issues/68)
+* [Install Istio in Kubernetes Cluster](https://github.com/airavata-courses/Blitzkrieg/issues/69)
+* [Setup LinkerD in Kubernetes instance](https://github.com/airavata-courses/Blitzkrieg/issues/71)
+ 
 ## Methodology:
 The architecture of our Weather Application project before refinement was looking stable on paper, but during load testing, surprisingly we noticed, it was not able to handle more than 10 user requests at the same time. Hence, the main challenge for us to scale the application and refine the architecture in such a way that it should sustain with more load than the previous.
 
