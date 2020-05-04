@@ -32,7 +32,19 @@ During the setup of Istio and Linkerd, we faced major compatibility issues with 
 **Note: All the above-mentioned files are present in the Ansible directory.**
 
 ### Separate containers in different pods
+Services should not all be in one pod. Services are segregated into different pods, with few exceptions for tightly coupled services. Tightly coupled services include:
+1. User Management and Postgres
+2. Data Retrieval, Data Post Processing and Model Executor.
 
+Below steps are followed to segregate the services.
+
+1. Create one deployment.yml file to create a pod, and one service.yml to expose the service. 
+2. There are deployment and service yml files for all the micro services.
+3. Expose API Gateway and UI with node ports.
+4. Rest of the micro services are local to the cluster and thus use a cluster IP address.
+5. Change the IP addresses of the REST Calls, RPC Calls and Service Discovery with Zookeeper from 'localhost' to the service name in the kubernetes cluster.
+
+**All the deployment files are in the deployment folder in the repository **
 ### Service mesh setup
 After resolving the Kubernetes version compatibility issue, we installed Istio and Linkerd service mesh on the cluster using the below steps.
 
